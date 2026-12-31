@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0d0416">
+<title>New Year Countdown 2027 💜</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="background"></div>
+<div id="particles"></div>
+<canvas id="fireworksCanvas"></canvas>
+
+<div id="yearFlipOverlay" aria-live="polite">
+ <div class="yearFlipStars"></div>
+ <div class="yearFlipLabel">A NEW CHAPTER BEGINS</div>
+ <div class="yearFlipStage">
+  <span class="yearDigits old">2026</span>
+  <span class="yearArrow">➜</span>
+  <span class="yearDigits new">2027</span>
+ </div>
+ <div class="yearFlipSub">Goodbye 2026... Hello, 2027! 💜</div>
+</div>
+
+<audio id="backgroundMusic" src="background-music.mp3" loop preload="auto"></audio>
+
+<button id="musicToggle" class="musicToggle" type="button" onclick="toggleMusic()">♫ <span id="musicLabel">Music Off</span></button>
+
+<section id="lockScreen">
+<div class="lockBox">
+<div class="lockIcon">🔐</div>
+<h1>A New Year Message</h1>
+<p class="lockText">
+Aram mo na PASSWORD?? Di pa of course.
+<br><br>
+FORMULA:
+<br><br>
+  Nickname ko na kinaag mo
+<br><br>
+=
+</p>
+<div class="question">So, what's the password? ✨</div>
+<input type="password" id="password" placeholder="KAKI ang password hayzzz">
+<button class="unlockBtn" onclick="checkPassword()">Unlock♡</button>
+<div id="error"></div>
+</div>
+</section>
+
+<section id="loveQuestion">
+<div class="questionBox">
+<h1>Ready for 2027 Kaki? ✨</h1>
+<p>
+Pirang oras nalang bagong taon nanaman Kaki, I hope di kita pahirapan ni 2027.
+<br><br>
+Are you ready para maghalat Kaki?
+</p>
+<div class="choice">
+<button onclick="loveYes()">Yes Kaki My Love Forever! 💜</button>
+<button onclick="loveThink()">Sorry....</button>
+</div>
+<div id="loveResponse"></div>
+</div>
+</section>
+
+<main id="main">
+<section class="hero">
+<div class="heroBox">
+<div class="smallTitle">COUNTING DOWN TO OUR NEW BEGINNING</div>
+
+<h1>Goodbye 2026,<br>Hello 2027! 💜</h1>
+
+<p>
+May panibagong pagsubok nanaman kitang haharapon Kaki, kaya natin to. Sabi nga ni Estong "hangga't may hininga, may ibubuga"
+<br>
+Sabay kitang maghalat ki 12:00 tas hilingon ang fireworks sa taas. ✨
+</p>
+
+<div class="countdown" aria-label="Countdown to New Year">
+<div class="timeBox"><strong id="days">00</strong><span>DAYS</span></div>
+<div class="timeBox"><strong id="hours">00</strong><span>HOURS</span></div>
+<div class="timeBox"><strong id="minutes">00</strong><span>MINUTES</span></div>
+<div class="timeBox"><strong id="seconds">00</strong><span>SECONDS</span></div>
+</div>
+
+<div id="countdownMessage">
+Mag count down ka na Kaki WHAHAHA. ✨
+</div>
+
+<div id="newYearReveal">
+<h2>🎆 HAPPY NEW YEAR, AKI! 🎆</h2>
+<p>The wait is over Kaki! Sana this year mas okay na ang lahat di na nakapressure, happy lang. 💜</p>
+<img id="couplePhoto" src="our-picture.jpg" alt="Our picture together">
+<p class="photoCaption">Iloveyou Kaki no matter how many new year ang mag abot. Parehas nga sa background music, hanggang ngunyan di pa ako makapaniwala na gf kita and bf moko, garo panaginip e. ♡</p>
+</div>
+
+<button class="scrollBtn" onclick="document.getElementById('gallerySection').scrollIntoView({behavior:'smooth'})">
+May message ako saimo this new year ♡
+</button>
+</div>
+</section>
+
+<section class="gallerySection" id="gallerySection">
+<div class="galleryTitle">
+<h2>A New Year Message for my Kaki</h2>
+<p>Your messages are waiting for the countdown to finish.</p>
+</div>
+
+<div class="galleryNotice" id="galleryNotice">
+🔒 Dae pwede basahon ini na message hangga't di pa zero ang countdown and become January 1, 2027. ✨
+</div>
+
+<div class="gallery" id="gallery"></div>
+</section>
+
+<footer>
+Happy New Year 2027 Kaki! 💜
+</footer>
+</main>
+
+<div id="chapter">
+<button class="close" onclick="closeChapter()">×</button>
+<div class="chapterContent">
+<div class="chapterNumber" id="chapterNumber"></div>
+<img id="chapterImage" class="chapterImage" alt="">
+<h2 id="chapterTitle" class="chapterTitle"></h2>
+<div id="chapterLetter" class="chapterLetter"></div>
+<div id="finalLetter"></div>
+
+<div class="navigation">
+<button class="navBtn" onclick="previousChapter()">← Previous</button>
+<button class="navBtn" onclick="nextChapter()">Next →</button>
+</div>
+</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+
+  <style>
+    * {
+ margin: 0;
+ padding: 0;
+ box-sizing: border-box;
+}
+
+html {
+ scroll-behavior: smooth;
+}
+
+body {
+ font-family: Georgia, serif;
+ background: #0d0416;
+ color: white;
+ min-height: 100vh;
+ overflow-x: hidden;
+}
+
+.background {
+ position: fixed;
+ inset: 0;
+ z-index: -5;
+ background: radial-gradient(circle at 50% 0%, #642c85, transparent 50%),
+ linear-gradient(145deg, #0d0416, #241039, #10051c);
+}
+
+#particles {
+ position: fixed;
+ inset: 0;
+ overflow: hidden;
+ pointer-events: none;
+ z-index: 100;
+}
+
+#fireworksCanvas {
+ position: fixed;
+ inset: 0;
+ width: 100%;
+ height: 100%;
+ pointer-events: none;
+ z-index: 500;
+ display: none;
+}
+
+.heart {
+ position: absolute;
+ bottom: -40px;
+ color: #e9b5ff;
+ animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+ 0% {
+  transform: translateY(0) rotate(0) scale(.7);
+  opacity: 0;
+ }
+ 15% { opacity: .8; }
+ 100% {
+  transform: translateY(-110vh) rotate(360deg) scale(1.3);
+  opacity: 0;
+ }
+}
+
+.click-heart {
+ position: fixed;
+ pointer-events: none;
+ z-index: 999;
+ font-size: 22px;
+ animation: clickHeart .9s ease-out forwards;
+}
+
+@keyframes clickHeart {
+ 0% {
+  transform: translate(-50%, -50%) scale(.5);
+  opacity: 1;
+ }
+ 100% {
+  transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(1.5);
+  opacity: 0;
+ }
+}
+
+button {
+ font-family: inherit;
+ cursor: pointer;
+ -webkit-tap-highlight-color: transparent;
+}
+
+button:active {
+ transform: scale(.92) !important;
+}
+
+#lockScreen {
+ min-height: 100vh;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ text-align: center;
+ padding: 25px;
+ transition: opacity .8s, transform .8s;
+}
+
+.lockBox {
+ width: min(430px, 100%);
+ padding: 38px 25px;
+ border-radius: 28px;
+ background: #ffffff0a;
+ border: 1px solid #d8a4ff55;
+ box-shadow: 0 0 50px #a855f733;
+ backdrop-filter: blur(15px);
+ animation: boxFloat 4s ease-in-out infinite;
+}
+
+@keyframes boxFloat {
+ 0%, 100% { transform: translateY(0); }
+ 50% { transform: translateY(-8px); }
+}
+
+.lockIcon {
+ font-size: 65px;
+ animation: lockGlow 2s infinite alternate;
+}
+
+@keyframes lockGlow {
+ from { filter: drop-shadow(0 0 5px #c084fc); }
+ to { filter: drop-shadow(0 0 30px #e9b5ff); }
+}
+
+.lockBox h1 {
+ font-size: clamp(30px, 8vw, 45px);
+ margin: 15px 0;
+ background: linear-gradient(90deg, white, #e9b5ff, #c084fc);
+ background-clip: text;
+ -webkit-background-clip: text;
+ color: transparent;
+}
+
+.lockText {
+ color: #d9c3e5;
+ line-height: 1.8;
+ font-size: 14px;
+ margin-bottom: 25px;
+}
+
+.question {
+ color: #f0cfff;
+ font-size: 19px;
+ margin-bottom: 15px;
+}
+
+input {
+ width: 100%;
+ padding: 14px;
+ border-radius: 25px;
+ border: 1px solid #c084fc88;
+ background: #ffffff0a;
+ color: white;
+ outline: none;
+ text-align: center;
+ font-size: 16px;
+}
+
+input:focus {
+ border-color: #e9b5ff;
+ box-shadow: 0 0 20px #a855f744;
+ transform: scale(1.02);
+}
+
+.unlockBtn, .scrollBtn {
+ margin-top: 15px;
+ padding: 14px 28px;
+ border-radius: 30px;
+ border: none;
+ background: linear-gradient(90deg, #7434a5, #a855f7);
+ color: white;
+ font-size: 15px;
+ transition: .3s;
+}
+
+.unlockBtn:hover, .scrollBtn:hover {
+ box-shadow: 0 0 25px #a855f788;
+ transform: translateY(-4px) scale(1.04);
+}
+
+#error {
+ min-height: 25px;
+ margin-top: 15px;
+ color: #f0abfc;
+ font-size: 13px;
+}
+
+#loveQuestion {
+ display: none;
+ min-height: 100vh;
+ align-items: center;
+ justify-content: center;
+ text-align: center;
+ padding: 25px;
+}
+
+.questionBox {
+ max-width: 600px;
+ animation: questionAppear 1s ease;
+}
+
+@keyframes questionAppear {
+ from {
+  opacity: 0;
+  transform: scale(.8) translateY(30px);
+ }
+ to {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+ }
+}
+
+.questionBox h1 {
+ font-size: clamp(35px, 9vw, 60px);
+ color: #f3d7ff;
+ margin-bottom: 20px;
+ animation: titleGlow 2s infinite alternate;
+}
+
+@keyframes titleGlow {
+ from { text-shadow: 0 0 5px #c084fc; }
+ to { text-shadow: 0 0 30px #e9b5ff; }
+}
+
+.questionBox p {
+ color: #d8c4e8;
+ line-height: 1.9;
+ margin-bottom: 30px;
+}
+
+.choice {
+ display: flex;
+ justify-content: center;
+ gap: 12px;
+ flex-wrap: wrap;
+}
+
+.choice button, .navBtn {
+ padding: 14px 27px;
+ border-radius: 30px;
+ border: 1px solid #c084fc;
+ background: #682b99;
+ color: white;
+ transition: .3s;
+}
+
+.choice button:hover, .navBtn:hover {
+ background: #a855f7;
+ transform: translateY(-5px) scale(1.05);
+ box-shadow: 0 0 25px #a855f777;
+}
+
+#loveResponse {
+ margin-top: 25px;
+ color: #f0abfc;
+ line-height: 1.8;
+}
+
+#main {
+ display: none;
+}
+
+.hero {
+ min-height: 100vh;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ text-align: center;
+ padding: 30px;
+}
+
+.heroBox {
+ max-width: 720px;
+ animation: heroAppear 1.3s ease;
+}
+
+@keyframes heroAppear {
+ from {
+  opacity: 0;
+  transform: translateY(50px);
+ }
+ to {
+  opacity: 1;
+  transform: translateY(0);
+ }
+}
+
+.smallTitle {
+ color: #d8a4ff;
+ letter-spacing: 5px;
+ font-size: 11px;
+}
+
+.hero h1 {
+ font-size: clamp(40px, 10vw, 70px);
+ margin: 20px 0;
+ background: linear-gradient(90deg, white, #e9b5ff, #c084fc);
+ background-clip: text;
+ -webkit-background-clip: text;
+ color: transparent;
+}
+
+.hero p {
+ color: #dcc8e7;
+ line-height: 2;
+ font-size: 15px;
+}
+
+.countdown {
+ display: grid;
+ grid-template-columns: repeat(4, 1fr);
+ gap: 10px;
+ margin: 35px auto 15px;
+ max-width: 570px;
+}
+
+.timeBox {
+ padding: 18px 8px;
+ border: 1px solid #c084fc66;
+ border-radius: 18px;
+ background: #ffffff0b;
+ box-shadow: 0 0 22px #a855f722;
+ backdrop-filter: blur(8px);
+}
+
+.timeBox strong {
+ display: block;
+ font-size: clamp(27px, 7vw, 43px);
+ color: #f3d7ff;
+ text-shadow: 0 0 15px #c084fc;
+}
+
+.timeBox span {
+ display: block;
+ margin-top: 7px;
+ color: #cdb7dc;
+ font-size: 10px;
+ letter-spacing: 2px;
+}
+
+#countdownMessage {
+ color: #f0abfc;
+ font-size: 15px;
+ min-height: 24px;
+ margin-top: 15px;
+}
+
+.gallerySection {
+ padding: 70px 20px;
+ min-height: 100vh;
+}
+
+.galleryTitle {
+ text-align: center;
+ margin-bottom: 40px;
+}
+
+.galleryTitle h2 {
+ color: #f3d7ff;
+ font-size: 32px;
+}
+
+.galleryTitle p {
+ color: #bda9c8;
+ margin-top: 10px;
+}
+
+.gallery {
+ max-width: 950px;
+ margin: auto;
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+ gap: 20px;
+}
+
+.card {
+ overflow: hidden;
+ border-radius: 20px;
+ background: #ffffff09;
+ border: 1px solid #c084fc44;
+ cursor: pointer;
+ transition: transform .4s, box-shadow .4s;
+ animation: cardAppear .8s both;
+}
+
+@keyframes cardAppear {
+ from {
+  opacity: 0;
+  transform: translateY(30px) scale(.9);
+ }
+ to {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+ }
+}
+
+.card:hover {
+ transform: translateY(-10px) rotate(-1deg) scale(1.03);
+ box-shadow: 0 0 30px #a855f766;
+}
+
+.card.locked {
+ filter: grayscale(.7);
+ opacity: .68;
+ cursor: not-allowed;
+ position: relative;
+}
+
+.card.locked:hover {
+ transform: none;
+ box-shadow: none;
+}
+
+.card.locked img {
+ filter: brightness(.55);
+}
+
+.card.locked::after {
+ content: "🔒 Locked until 2027";
+ position: absolute;
+ left: 8px;
+ right: 8px;
+ top: 85px;
+ text-align: center;
+ padding: 10px 5px;
+ border: 1px solid #e9b5ff88;
+ border-radius: 12px;
+ background: #180923dd;
+ color: #f3d7ff;
+ font: 13px Arial, sans-serif;
+ letter-spacing: .4px;
+}
+
+.galleryNotice {
+ max-width: 600px;
+ margin: 0 auto 25px;
+ text-align: center;
+ color: #f0abfc;
+ line-height: 1.7;
+ padding: 13px 16px;
+ border: 1px solid #c084fc55;
+ border-radius: 15px;
+ background: #ffffff08;
+}
+
+.card img {
+ width: 100%;
+ height: 210px;
+ object-fit: cover;
+ display: block;
+ transition: .6s;
+}
+
+.card:hover img {
+ transform: scale(1.1);
+}
+
+.cardInfo {
+ text-align: center;
+ padding: 15px;
+}
+
+.cardInfo small {
+ color: #d8a4ff;
+ letter-spacing: 2px;
+ font-size: 10px;
+}
+
+.cardInfo h3 {
+ margin-top: 7px;
+ font-weight: normal;
+ color: #f5e5ff;
+}
+
+#chapter {
+ display: none;
+ position: fixed;
+ inset: 0;
+ z-index: 200;
+ background: #0d0416f8;
+ overflow-y: auto;
+ padding: 25px 15px 60px;
+}
+
+.chapterContent {
+ max-width: 650px;
+ margin: 30px auto;
+ text-align: center;
+ animation: chapterIn .7s ease;
+}
+
+@keyframes chapterIn {
+ from {
+  opacity: 0;
+  transform: translateX(70px) scale(.95);
+ }
+ to {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+ }
+}
+
+.close {
+ position: fixed;
+ right: 18px;
+ top: 18px;
+ width: 42px;
+ height: 42px;
+ border: none;
+ border-radius: 50%;
+ background: #7434a5;
+ color: white;
+ font-size: 22px;
+ z-index: 10;
+}
+
+.chapterNumber {
+ color: #d8a4ff;
+ letter-spacing: 4px;
+ font-size: 11px;
+}
+
+.chapterImage {
+ width: min(100%, 350px);
+ height: 300px;
+ object-fit: cover;
+ border-radius: 20px;
+ border: 2px solid #c084fc;
+ margin: 20px 0;
+ box-shadow: 0 0 35px #a855f755;
+}
+
+.chapterTitle {
+ color: #f3d7ff;
+ font-size: 35px;
+ margin-bottom: 25px;
+}
+
+.chapterLetter {
+ white-space: pre-line;
+ color: #e5d8ec;
+ line-height: 2;
+ font-size: 16px;
+ min-height: 150px;
+}
+
+.navigation {
+ display: flex;
+ justify-content: center;
+ gap: 12px;
+ margin-top: 35px;
+ flex-wrap: wrap;
+}
+
+.finalLetter {
+ margin-top: 30px;
+ padding: 28px;
+ border-radius: 22px;
+ border: 1px solid #c084fc55;
+ background: #ffffff08;
+ line-height: 2;
+}
+
+.finalLetter h3 {
+ color: #f0abfc;
+ margin-bottom: 15px;
+}
+
+.signature {
+ margin-top: 25px;
+ color: #d8a4ff;
+ font-style: italic;
+}
+
+footer {
+ text-align: center;
+ padding: 35px;
+ color: #a995b3;
+ font-size: 12px;
+}
+
+.musicToggle {
+ position: fixed;
+ right: 18px;
+ bottom: 18px;
+ z-index: 300;
+ padding: 12px 17px;
+ border: 1px solid #d8a4ff88;
+ border-radius: 30px;
+ background: linear-gradient(90deg, #682b99, #a855f7);
+ color: white;
+ font-family: inherit;
+ font-size: 14px;
+ box-shadow: 0 0 22px #a855f755;
+}
+
+@media(max-width:420px) {
+ .countdown { gap: 6px; }
+ .timeBox { padding: 14px 3px; }
+ .timeBox span {
+  font-size: 8px;
+  letter-spacing: 1px;
+ }
+ .hero { padding: 22px; }
+}
+
+/* 2026 to 2027 transition */
+
+#yearFlipOverlay {
+ position: fixed;
+ inset: 0;
+ z-index: 480;
+ display: none;
+ align-items: center;
+ justify-content: center;
+ flex-direction: column;
+ text-align: center;
+ padding: 20px;
+ background: radial-gradient(circle, #3b1759f5, #0d0416 72%);
+ overflow: hidden;
+}
+
+#yearFlipOverlay.active {
+ display: flex;
+ animation: yearOverlayIn .5s ease both;
+}
+
+@keyframes yearOverlayIn {
+ from { opacity: 0; }
+ to { opacity: 1; }
+}
+
+.yearFlipLabel {
+ font-size: 12px;
+ letter-spacing: 5px;
+ color: #e9b5ff;
+ margin-bottom: 28px;
+}
+
+.yearFlipStage {
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ gap: clamp(8px, 3vw, 24px);
+ font-weight: bold;
+ line-height: 1;
+}
+
+.yearDigits {
+ font-size: clamp(65px, 18vw, 150px);
+ letter-spacing: -5px;
+ color: #f5e5ff;
+ text-shadow: 0 0 18px #c084fc, 0 0 45px #a855f7;
+}
+
+.yearDigits.old {
+ animation: oldYearFlip 2.1s cubic-bezier(.2,.7,.2,1) forwards;
+ transform-origin: center bottom;
+}
+
+.yearDigits.new {
+ opacity: 0;
+ transform: rotateX(-90deg) translateY(35px);
+ animation: newYearFlip 1.1s 1.75s cubic-bezier(.2,.7,.2,1) forwards;
+ transform-origin: center top;
+ color: #ffe3fb;
+ text-shadow: 0 0 25px #f0abfc, 0 0 60px #a855f7;
+}
+
+@keyframes oldYearFlip {
+ 0% { transform: rotateX(0) translateY(0); opacity: 1; }
+ 55% { transform: rotateX(0) translateY(-8px); opacity: 1; }
+ 100% { transform: rotateX(90deg) translateY(-65px); opacity: 0; }
+}
+
+@keyframes newYearFlip {
+ 0% { opacity: 0; transform: rotateX(-90deg) translateY(35px); }
+ 100% { opacity: 1; transform: rotateX(0) translateY(0); }
+}
+
+.yearArrow {
+ font-size: clamp(28px, 7vw, 60px);
+ color: #d8a4ff;
+ animation: arrowPulse 1s infinite alternate;
+}
+
+@keyframes arrowPulse {
+ from { opacity: .45; transform: scale(.9); }
+ to { opacity: 1; transform: scale(1.12); }
+}
+
+.yearFlipSub {
+ margin-top: 32px;
+ color: #e5d8ec;
+ font-size: clamp(14px, 4vw, 20px);
+ opacity: 0;
+ animation: revealIn .8s 2.5s ease forwards;
+}
+
+.yearFlipStars {
+ position: absolute;
+ inset: 0;
+ pointer-events: none;
+ background-image:
+  radial-gradient(#fff 1px, transparent 1.5px),
+  radial-gradient(#d8a4ff 1px, transparent 1.5px);
+ background-size: 55px 55px, 83px 83px;
+ background-position: 0 0, 22px 30px;
+ opacity: .35;
+ animation: starsDrift 12s linear infinite;
+}
+
+@keyframes starsDrift {
+ to { background-position: 110px 110px, 188px 196px; }
+}
+
+/* New Year couple picture */
+
+#newYearReveal {
+ display: none;
+ max-width: 520px;
+ margin: 25px auto 0;
+ padding: 18px;
+ border: 1px solid #e9b5ff88;
+ border-radius: 24px;
+ background: #ffffff10;
+ box-shadow: 0 0 35px #c084fc66;
+ animation: revealIn 1.2s ease both;
+}
+
+@keyframes revealIn {
+ from {
+  opacity: 0;
+  transform: translateY(35px) scale(.9);
+ }
+ to {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+ }
+}
+
+#newYearReveal h2 {
+ color: #f3d7ff;
+ font-size: clamp(24px, 6vw, 34px);
+ margin-bottom: 10px;
+}
+
+#newYearReveal p {
+ color: #e5d8ec;
+ line-height: 1.8;
+ font-size: 14px;
+ margin-bottom: 15px;
+}
+
+#couplePhoto {
+ display: block;
+ width: 100%;
+ max-height: 420px;
+ object-fit: cover;
+ border-radius: 17px;
+ border: 2px solid #e9b5ff;
+ box-shadow: 0 0 25px #a855f766;
+}
+
+.photoCaption {
+ color: #f0abfc !important;
+ margin: 13px 0 0 !important;
+ font-style: italic;
+   }
+  </style>
+
+  <script>
+    const backgroundMusic = document.getElementById("backgroundMusic");
+const musicLabel = document.getElementById("musicLabel");
+
+function updateMusicButton() {
+ musicLabel.textContent = backgroundMusic.paused ? "Music Off" : "Music On";
+}
+
+function startMusic() {
+ backgroundMusic.play().then(updateMusicButton).catch(updateMusicButton);
+}
+
+function toggleMusic() {
+ if (backgroundMusic.paused) {
+  startMusic();
+ } else {
+  backgroundMusic.pause();
+  updateMusicButton();
+ }
+}
+
+backgroundMusic.addEventListener("play", updateMusicButton);
+backgroundMusic.addEventListener("pause", updateMusicButton);
+
+// Change this to your preferred password.
+const correctPassword = "kaki";
+
+function checkPassword() {
+ const entered = document.getElementById("password").value.trim().toLowerCase();
+ const error = document.getElementById("error");
+
+ if (entered === correctPassword) {
+  startMusic();
+  createBurst(innerWidth / 2, innerHeight / 2);
+
+  const screen = document.getElementById("lockScreen");
+  screen.style.opacity = "0";
+  screen.style.transform = "scale(1.1)";
+
+  setTimeout(() => {
+   screen.style.display = "none";
+   document.getElementById("loveQuestion").style.display = "flex";
+  }, 700);
+
+ } else {
+  error.textContent = "Wag kang sumuko... try lang ki try Kaki. 💜";
+
+  document.querySelector(".lockBox").animate(
+   [
+    { transform: "translateX(0)" },
+    { transform: "translateX(-8px)" },
+    { transform: "translateX(8px)" },
+    { transform: "translateX(-5px)" },
+    { transform: "translateX(0)" }
+   ],
+   { duration: 400 }
+  );
+ }
+}
+
+function loveYes() {
+ createBurst(innerWidth / 2, innerHeight / 2);
+ document.getElementById("loveQuestion").style.display = "none";
+ document.getElementById("main").style.display = "block";
+ window.scrollTo(0, 0);
+}
+
+function loveThink() {
+ document.getElementById("loveResponse").textContent =
+ "No rush. Take your time, and may the new year bring you all the good things you deserve. 💜";
+}
+
+// New Year in the Philippines (UTC+8).
+const newYearDate = new Date("2027-01-01T00:50:00+08:00").getTime();
+
+let fireworksStarted = false;
+
+function updateCountdown() {
+ const distance = newYearDate - Date.now();
+
+ if (distance <= 0) {
+  ["days", "hours", "minutes", "seconds"].forEach(id => {
+   document.getElementById(id).textContent = "00";
+  });
+
+  document.getElementById("countdownMessage").textContent =
+   "🎆 HAPPY NEW YEAR 2027, KAKI! May this year be beautiful as you My Love, Kaki! 💜";
+
+  unlockGallery();
+
+  if (!fireworksStarted) {
+   fireworksStarted = true;
+   showNewYearReveal();
+  }
+
+  return;
+ }
+
+ document.getElementById("days").textContent =
+  Math.floor(distance / 86400000).toString().padStart(2, "0");
+
+ document.getElementById("hours").textContent =
+  Math.floor(distance % 86400000 / 3600000).toString().padStart(2, "0");
+
+ document.getElementById("minutes").textContent =
+  Math.floor(distance % 3600000 / 60000).toString().padStart(2, "0");
+
+ document.getElementById("seconds").textContent =
+  Math.floor(distance % 60000 / 1000).toString().padStart(2, "0");
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+
+// NEW YEAR MESSAGES
+
+const chapters = [
+ {
+  title: "New Year",
+  image: "newyear1.jpg",
+  letter: `Our First End of Year.
+
+Yes umabot tayo ng New Year Kaki🥹 , sana malagpasan ta gabos na maagi sato na pagsubok kase grabing taon pa ang maagi at sana kita pa kaan.
+This year may isa akong natanggap na sobrang ganda at napaka-thankful ako dito sa natanggap ko. Gusto mo malaman?? It's you po, Kaki! 😁💜
+Meeting you and having you in my life is a wonderful gift sako. Sino ba kase sako nag-gift saimo? WHAHAHA 🤣
+Kagrabi kong wish talaga na, puro nalang "hope" ang natype ko digdi, pero okay lang HAHAHAH. And more hope na sasabihin ko pa, So, I really hope this year na mahug, at makiss kita sa different parts like sa cheeks, sa forehead, and even sa lips this year Kaki. I really want to do that with you po kung tutugutan mo po.
+
+Sa dami ng magagandang bagay na nangyari sako, meeting you and having the chance to love you is something na hinding-hindi ko makakalimutan. Iloveyou more than infinity Kaki💜☺️
+You're one of the greatest blessings na natanggap ko, and I will always treasure that. If someone asks me what my favorite gift from 2026, then my answer is you Kaki🤭.
+And I'm so happy na you’re with me until now 2027. 💜 And forevermore  syempre.`
+   
+ },
+ {
+  title: "My Wishes For You and Us",
+  image: "newyear2.jpg",
+  letter: `For this new year, I wish for you to:
+
+More reasons to smile.
+More peaceful days.
+More achievements to celebrate.
+More memories of us together.
+More new year to celebrate of us.
+And strength for every challenge.
+
+
+I hope this yeear 2027 treats you kindly, Kaki. ✨`
+ },
+ {
+  title: "New Memories",
+  image: "newyear3.jpg",
+  letter: `There are 365 new days waiting.
+
+I hope for this new year is that we get to create many more memories together.
+More conversations, more tawanan, more lapadan, and more memories na balang araw babalikan ta na pig-uulokan ang mga nangyari.
+I want to experience more things with you and make more beautiful memories na ikaw tas ako lang ang nakakaaram. (Tas sinabi sa iba. Tsk. WHAHAHA 🤣)
+I want more random moments, unexpected laughter, adventures, and even those simple things na nagiging special because we’re doing them together.
+Sana marami pa tayong pictures na maiipon, stories na maikukuwento, and moments na magiging part ng journey natin.
+I don’t need every day to be special. As long as I get to share those little moments with you, that already means a lot to me.
+Let’s make more memories this 2027, Kaki! 💗 And so on.`
+ },
+ {
+  title: "Thank You, 2026",
+  image: "newyear4.jpg",
+  letter: `Before we welcome the new year,
+Before we leave 2026, I just want to say THANK YOU because I met you that year and have the chance to love you. 
+Thank you sa lahat ng time na kasama ka, sa mga tawanan, conversations, memories, and even sa mga challenges na di ka sumuko.
+I know na hindi naman dapat maging perfect ang relationship. May mga araw na may arguments, may times na nagkakamali tayo (ako lang pala), and may times na nagiging mahirap ang lahat. WHAHAHA 
+Pero those moments helped us understand each other more and made our relationship stronger (I think) WHAHAHA, but I hope.
+I know na marami pa tayong kailangang matutunan, and I’m thankful na kahit hindi madali minsan, we still have the chance to understand each other and make things better.
+FYI, kahit hindi special occasion, everyday akong nakakatanggap ng regalo at galing po saimo yon. 😊
+Thank you for being one of the best parts of my 2026. I appreciate you more than words can explain.
+I hope it will continue forever not only for this 2027.`
+ },
+ {
+  title: "Hello, 2027!",
+  image: "newyear5.jpg",
+  letter: `Beginning of Us together and will continue forever.
+
+This year 2027, I hope we continue to grow together. I hope we become better versions of ourselves, support each other’s dreams, and face whatever challenges come our way.
+Sana mas maging patient pa tayo sa isa’t isa, mas maintindihan ang each other’s feelings, and never stop learning from our mistakes.
+I hope na kahit may mga misunderstandings or difficult days, hindi tayo mapagod na ayusin ang lahat.
+I hope we never stop choosing each other, not only when everything is okay, but also during the days when things get hard.
+Gusto ko na pirmi ta lang piliin ang isa’t isa, Kaki. Welcome 2027 be good to us.
+And one more thing...
+Sorry po, wala akong regalo na maibigay. Pano ba ipatos tong LOVE 💜 na hali sako?? WHAHAHAHA 🤣
+Kidding aside, I hope my love, efforts, and little surprises will make you feel how special you are to me.
+Sana sa gabos na maagi na new year ikaw pa rin sana ang kasama ko Kaki. 😚💜`
+ },
+ {
+  title: "A Final New Year Message",
+  image: "newyear6.jpg",
+  final: true,
+  letter: `When the countdown reaches zero,
+And lastly...
+Happy New Year, my love! 😚❤️🎆
+You’re still and will always be one of the greatest gifts I have ever received.
+I may not have the most expensive gifts to give you, and I may not always know the perfect words to say, but I hope you never doubt how much you mean to me.
+I know na hindi ako perfect, and I still have so many things to improve as your partner. But I hope you’ll allow me to keep learning, growing, and becoming someone who can love you better.
+I don’t know exactly what 2027 has prepared for us, but I hope we’ll welcome every new day together with patience, understanding, and love.
+Thank you for coming into my life, Kaki. Thank you for being you, and thank you for giving me another reason to look forward to every new year.
+If there’s one gift I would always want to keep, it’s you.
+I LOVE YOU SO MUCH BEYOND INFINITY, KAKI! ❤️
+
+Happy New Year, My Love, Kaki ko, Baby ko, Mahal ko, basta basta akin ka lang! Hoping to more memories, more laughter, more lapadan, and more new years to celebrate with you.
+2026 was beautiful because I met you. I hope 2027 will be even more beautiful because I still have you. 💜🎆🥳
+
+I hope you welcome the year
+with a smile and a hopeful heart.
+
+Thank you for being part of my year.`
+ }
+];
+
+const gallery = document.getElementById("gallery");
+
+chapters.forEach((chapter, index) => {
+ const card = document.createElement("div");
+
+ card.className = "card locked";
+ card.setAttribute("aria-disabled", "true");
+ card.style.animationDelay = `${index * .12}s`;
+
+ card.innerHTML = `
+  <img src="${chapter.image}" alt="${chapter.title}">
+  <div class="cardInfo">
+   <small>MESSAGE ${index + 1}</small>
+   <h3>${chapter.title}</h3>
+  </div>
+ `;
+
+ card.onclick = e => {
+  if (!galleryUnlocked) return;
+
+  createBurst(e.clientX, e.clientY);
+
+  setTimeout(() => openChapter(index), 200);
+ };
+
+ gallery.appendChild(card);
+});
+
+let currentChapter = 0;
+let typingTimer;
+let galleryUnlocked = false;
+let celebrationStarted = false;
+
+
+// 2026 TO 2027 TRANSITION
+
+function showNewYearReveal() {
+ const overlay = document.getElementById("yearFlipOverlay");
+
+ overlay.classList.add("active");
+
+ // Let the year animation play before the fireworks and photo reveal.
+ setTimeout(() => {
+  overlay.classList.remove("active");
+  overlay.style.display = "none";
+
+  const reveal = document.getElementById("newYearReveal");
+  reveal.style.display = "block";
+
+  startFireworks();
+
+  setTimeout(() => {
+   reveal.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+   });
+  }, 700);
+
+ }, 3900);
+}
+
+
+// UNLOCK THE GALLERY
+
+function unlockGallery() {
+ if (galleryUnlocked) return;
+
+ galleryUnlocked = true;
+
+ document.querySelectorAll("#gallery .card").forEach(card => {
+  card.classList.remove("locked");
+  card.removeAttribute("aria-disabled");
+ });
+
+ const notice = document.getElementById("galleryNotice");
+
+ if (notice) {
+  notice.textContent =
+   "🎉 Happy New Year, Aki! All your pictures and messages are now unlocked. Tap any picture to open it. 💜";
+ }
+
+ const title = document.querySelector(".galleryTitle p");
+
+ if (title) {
+  title.textContent =
+   "The countdown is over! Tap a picture to open your New Year message. 💜";
+ }
+}
+
+
+// OPEN MESSAGE
+
+function openChapter(index) {
+ currentChapter = index;
+
+ const chapter = chapters[index];
+
+ document.getElementById("chapterNumber").textContent =
+  `MESSAGE ${index + 1} OF ${chapters.length}`;
+
+ const image = document.getElementById("chapterImage");
+
+ image.style.animation = "none";
+ void image.offsetWidth;
+ image.style.animation = "photoReveal 1s ease";
+ image.src = chapter.image;
+
+ document.getElementById("chapterTitle").textContent = chapter.title;
+
+ typeLetter(chapter.letter);
+
+ document.getElementById("finalLetter").innerHTML = "";
+
+ if (chapter.final) {
+  document.getElementById("finalLetter").innerHTML = `
+   <div class="finalLetter">
+    <h3>💌 One Last Wish</h3>
+    <p>
+     May the coming year be gentle with you,
+     full of growth, and brighter than you imagined.
+    </p>
+    <div class="signature">
+     Happy New Year, Aki! 💜
+     <br><br>
+     See you in 2027. ✨
+    </div>
+   </div>
+  `;
+ }
+
+ document.getElementById("chapter").style.display = "block";
+ document.body.style.overflow = "hidden";
+}
+
+
+// TYPING ANIMATION
+
+function typeLetter(text) {
+ clearInterval(typingTimer);
+
+ const element = document.getElementById("chapterLetter");
+
+ let index = 0;
+ element.textContent = "";
+
+ typingTimer = setInterval(() => {
+  element.textContent = text.substring(0, index);
+  index++;
+
+  if (index > text.length) {
+   clearInterval(typingTimer);
+  }
+
+ }, 18);
+}
+
+
+// CLOSE AND NAVIGATION
+
+function closeChapter() {
+ createBurst(innerWidth / 2, innerHeight / 2);
+
+ document.getElementById("chapter").style.display = "none";
+ document.body.style.overflow = "auto";
+
+ clearInterval(typingTimer);
+}
+
+function nextChapter() {
+ if (currentChapter < chapters.length - 1) {
+  createBurst(innerWidth / 2, innerHeight / 2);
+  openChapter(currentChapter + 1);
+ }
+}
+
+function previousChapter() {
+ if (currentChapter > 0) {
+  createBurst(innerWidth / 2, innerHeight / 2);
+  openChapter(currentChapter - 1);
+ }
+}
+
+
+// CLICK ANIMATION
+
+function createBurst(x, y) {
+ for (let i = 0; i < 9; i++) {
+  const heart = document.createElement("div");
+
+  heart.className = "click-heart";
+
+  heart.textContent =
+   ["💜", "♡", "♥", "✨", "🎆"][Math.floor(Math.random() * 5)];
+
+  heart.style.left = x + "px";
+  heart.style.top = y + "px";
+
+  heart.style.setProperty(
+   "--x",
+   ((Math.random() - .5) * 150) + "px"
+  );
+
+  heart.style.setProperty(
+   "--y",
+   ((Math.random() - .5) * 150) + "px"
+  );
+
+  document.getElementById("particles").appendChild(heart);
+
+  setTimeout(() => heart.remove(), 1000);
+ }
+}
+
+
+// FLOATING STARS
+
+function createFloatingHeart() {
+ const heart = document.createElement("div");
+
+ heart.className = "heart";
+ heart.textContent = Math.random() > .5 ? "✦" : "✨";
+
+ heart.style.left = Math.random() * 100 + "%";
+ heart.style.fontSize = (12 + Math.random() * 22) + "px";
+ heart.style.animationDuration = (5 + Math.random() * 7) + "s";
+
+ document.getElementById("particles").appendChild(heart);
+
+ setTimeout(() => heart.remove(), 13000);
+}
+
+setInterval(createFloatingHeart, 500);
+
+
+// FIREWORKS ANIMATION
+
+function startFireworks() {
+ const canvas = document.getElementById("fireworksCanvas");
+ const ctx = canvas.getContext("2d");
+
+ canvas.style.display = "block";
+
+ let width = 0;
+ let height = 0;
+ let particles = [];
+ let rockets = [];
+ let running = true;
+
+ const colors = [
+  "#f3d7ff",
+  "#c084fc",
+  "#e9b5ff",
+  "#ffffff",
+  "#ffb3e6",
+  "#a5e7ff",
+  "#ffd166"
+ ];
+
+ function resize() {
+  width = canvas.width = Math.floor(innerWidth * devicePixelRatio);
+  height = canvas.height = Math.floor(innerHeight * devicePixelRatio);
+
+  canvas.style.width = innerWidth + "px";
+  canvas.style.height = innerHeight + "px";
+
+  ctx.setTransform(
+   devicePixelRatio, 0, 0,
+   devicePixelRatio, 0, 0
+  );
+
+  width = innerWidth;
+  height = innerHeight;
+ }
+
+ resize();
+ addEventListener("resize", resize);
+
+ function launch() {
+  const x = width * (.12 + Math.random() * .76);
+
+  rockets.push({
+   x,
+   y: height + 10,
+   targetY: height * (.12 + Math.random() * .42),
+   speed: 5 + Math.random() * 3,
+   color: colors[Math.floor(Math.random() * colors.length)]
+  });
+ }
+
+ function burst(x, y, color) {
+  const count = 65 + Math.floor(Math.random() * 45);
+
+  for (let i = 0; i < count; i++) {
+   const angle = Math.random() * Math.PI * 2;
+   const speed = 1.2 + Math.random() * 5.2;
+
+   particles.push({
+    x,
+    y,
+    vx: Math.cos(angle) * speed,
+    vy: Math.sin(angle) * speed,
+    life: 55 + Math.random() * 35,
+    maxLife: 90,
+    color: Math.random() < .18
+     ? colors[Math.floor(Math.random() * colors.length)]
+     : color,
+    size: 1.2 + Math.random() * 2.2
+   });
+  }
+ }
+
+ let lastLaunch = 0;
+ let frame = 0;
+
+ function animate() {
+  if (!running) return;
+
+  frame++;
+
+  ctx.fillStyle = "rgba(13,4,22,.19)";
+  ctx.fillRect(0, 0, width, height);
+
+  if (frame - lastLaunch > 18 + Math.random() * 20) {
+   launch();
+   lastLaunch = frame;
+  }
+
+  rockets = rockets.filter(r => {
+   r.y -= r.speed;
+
+   ctx.beginPath();
+   ctx.arc(r.x, r.y, 2.2, 0, Math.PI * 2);
+   ctx.fillStyle = r.color;
+   ctx.fill();
+
+   if (r.y <= r.targetY) {
+    burst(r.x, r.y, r.color);
+    return false;
+   }
+
+   return true;
+  });
+
+  particles = particles.filter(p => {
+   p.x += p.vx;
+   p.y += p.vy;
+
+   p.vy += .035;
+   p.vx *= .992;
+   p.vy *= .992;
+   p.life--;
+
+   ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+
+   ctx.beginPath();
+   ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+   ctx.fillStyle = p.color;
+   ctx.fill();
+
+   return p.life > 0;
+  });
+
+  ctx.globalAlpha = 1;
+
+  requestAnimationFrame(animate);
+ }
+
+ // Immediate fireworks when the new year arrives.
+ for (let i = 0; i < 5; i++) {
+  setTimeout(() => {
+   burst(
+    width * (.15 + i * .17),
+    height * (.2 + Math.random() * .3),
+    colors[i % colors.length]
+   );
+  }, i * 230);
+ }
+
+ animate();
+
+ // Stop the fireworks after 18 seconds.
+ setTimeout(() => {
+  let fade = 0;
+
+  const fadeOut = () => {
+   fade++;
+
+   canvas.style.opacity = String(Math.max(0, 1 - fade / 45));
+
+   if (fade < 45) {
+    requestAnimationFrame(fadeOut);
+   } else {
+    running = false;
+    canvas.style.display = "none";
+    ctx.clearRect(0, 0, width, height);
+    removeEventListener("resize", resize);
+   }
+  };
+
+  fadeOut();
+
+ }, 18000);
+}
+
+
+// CLICK ANYWHERE EFFECT
+
+document.addEventListener("click", event => {
+ if (
+  event.target.tagName === "BUTTON" ||
+  event.target.classList.contains("card")
+ ) return;
+
+ createBurst(event.clientX, event.clientY);
+});
+
+
+// ENTER KEY FOR PASSWORD
+
+document.getElementById("password").addEventListener("keydown", event => {
+ if (event.key === "Enter") {
+  checkPassword();
+ }
+});
+  </script>
+</html>
